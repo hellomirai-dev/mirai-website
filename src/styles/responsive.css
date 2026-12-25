@@ -1,0 +1,147 @@
+/* Responsive Layout & Touch Device Refinements */
+
+/* Horizontal Portfolio Swipe Rail on Mobile & Tablet (< 1024px) */
+.work-horizontal-mobile {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: var(--container-pad);
+  padding-bottom: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-burgundy) transparent;
+}
+
+.work-horizontal-mobile > article {
+  scroll-snap-align: start;
+  flex: 0 0 84vw;
+  max-width: 440px;
+}
+
+@media (min-width: 640px) {
+  .work-horizontal-mobile > article {
+    flex: 0 0 68vw;
+    max-width: 520px;
+  }
+}
+
+/* Responsive non-uniform portfolio gallery */
+.work-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 1rem;
+}
+
+.work-mosaic-item {
+  grid-column: span 12;
+  min-height: 280px;
+}
+
+.work-mosaic-wide { min-height: 360px; }
+.work-mosaic-square { aspect-ratio: 1 / 1; }
+.work-mosaic-portrait { aspect-ratio: 4 / 5; }
+
+.work-carousel-rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 0.75rem;
+}
+
+.work-carousel-rail::-webkit-scrollbar { display: none; }
+
+.work-carousel-card {
+  flex: 0 0 min(82vw, 390px);
+  scroll-snap-align: start;
+}
+
+.work-carousel-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 999px;
+  color: var(--color-muted);
+  background: transparent;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.work-carousel-button:hover {
+  border-color: var(--color-burgundy-accent);
+  color: var(--color-text);
+}
+
+@media (min-width: 640px) {
+  .work-mosaic-item { grid-column: span 6; }
+  .work-mosaic-wide { grid-column: span 8; }
+  .work-mosaic-square { grid-column: span 4; }
+  .work-mosaic-portrait { grid-column: span 4; }
+  .work-carousel-card { flex-basis: 340px; }
+}
+
+@media (min-width: 1024px) {
+  .work-mosaic-item { grid-column: span 4; }
+  .work-mosaic-wide { grid-column: span 8; }
+  .work-mosaic-square { grid-column: span 4; }
+  .work-mosaic-portrait { grid-column: span 4; }
+  .work-carousel-card { flex-basis: 390px; }
+}
+
+/* Gapless intrinsic-ratio masonry for Graphic Designs */
+.work-masonry {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+.work-masonry-item {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+.work-masonry-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .work-masonry { column-count: 2; }
+}
+
+@media (min-width: 1024px) {
+  .work-masonry { column-count: 3; }
+}
+
+/* WhatsApp safe area spacing on mobile */
+.whatsapp-fab {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: var(--z-whatsapp);
+}
+
+@media (min-width: 768px) {
+  .whatsapp-fab {
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+/* Prevent oversized hero display headings from clipping on narrow 360px screens */
+@media (max-width: 420px) {
+  .heading-hero {
+    font-size: clamp(2.35rem, 11vw, 3rem);
+    line-height: 0.98;
+  }
+
+  .heading-section {
+    font-size: clamp(2rem, 9.5vw, 2.75rem);
+  }
+}
