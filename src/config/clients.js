@@ -14,10 +14,10 @@
  * Never add fabricated client brands, partnerships, or testimonials here.
  */
 export const clientLogos = [
-  { id: 'band-shakti', name: 'Band Shakti', logo: '/assets/clients/band-shakti.webp' },
   { id: 'bandvagon', name: 'Bandvagon', logo: '/assets/clients/bandvagon.webp' },
   { id: 'derron', name: 'Derron', logo: '/assets/clients/derron.webp' },
   { id: 'furbo', name: 'Furbo', logo: '/assets/clients/furbo.webp' },
+  { id: 'band-shakti', name: 'Band Shakti', logo: '/assets/clients/band-shakti.webp' },
   { id: 're', name: 'RE', logo: '/assets/clients/re.webp' },
   { id: 'sd', name: 'SD', logo: '/assets/clients/sd.webp' },
   { id: 'tejas', name: 'Tejas', logo: '/assets/clients/tejas.webp' },
