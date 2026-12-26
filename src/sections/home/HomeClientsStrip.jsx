@@ -34,7 +34,7 @@ export default function HomeClientsStrip() {
                   {[...clientLogos, ...clientLogos].map((client, index) => (
                     <div
                       key={`${client.id}-${index}`}
-                      className="flex h-20 w-36 shrink-0 items-center justify-center px-4 grayscale opacity-75 sm:w-44"
+                      className="flex h-20 w-36 shrink-0 items-center justify-center px-4 sm:w-44"
                     >
                       <img
                         src={client.logo}

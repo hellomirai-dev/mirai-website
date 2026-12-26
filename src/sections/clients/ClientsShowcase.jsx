@@ -18,7 +18,7 @@ export default function ClientsShowcase() {
         {hasClients ? (
           <div
             data-animate="stagger-group"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
           >
             {clientLogos.map((client) => {
               const cardContent = (
@@ -27,7 +27,7 @@ export default function ClientsShowcase() {
                     src={client.logo}
                     alt={`${client.name} logo`}
                     loading="lazy"
-                    className="max-h-24 w-full max-w-48 object-contain grayscale opacity-75 sm:max-h-28 sm:max-w-56"
+                    className="max-h-24 w-full max-w-48 object-contain sm:max-h-28 sm:max-w-56"
                   />
                 </div>
               );
