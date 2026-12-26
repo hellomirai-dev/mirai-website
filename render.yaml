@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: mirai-public-website
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    rootDir: /
+  - type: web
+    name: mirai-admin
+    env: static
+    rootDir: Mirai-Backend/admin-panel
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://mirai-api.onrender.com
+  - type: web
+    name: mirai-api
+    env: node
+    rootDir: Mirai-Backend/backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_ORIGIN
+        value: https://mirai-admin.onrender.com
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

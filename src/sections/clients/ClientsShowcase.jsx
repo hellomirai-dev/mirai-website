@@ -22,18 +22,18 @@ export default function ClientsShowcase() {
           >
             {clientLogos.map((client) => {
               const cardContent = (
-                <div className="flex h-44 items-center justify-center rounded-xl border border-white/12 bg-mirai-card-dark p-8 sm:h-52 sm:p-10 transition-all duration-300 hover:border-mirai-accent/60">
+                <div className="flex h-44 items-center justify-center p-8 sm:h-52 sm:p-10">
                   <img
                     src={client.logo}
                     alt={`${client.name} logo`}
                     loading="lazy"
-                    className="max-h-24 w-full max-w-48 object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 sm:max-h-28 sm:max-w-56"
+                    className="max-h-24 w-full max-w-48 object-contain grayscale opacity-75 sm:max-h-28 sm:max-w-56"
                   />
                 </div>
               );
 
               return (
-                <div key={client.id} data-animate-item className="group">
+                <div key={client.id} data-animate-item>
                   {client.url ? (
                     <a
                       href={client.url}
