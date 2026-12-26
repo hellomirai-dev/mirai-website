@@ -141,3 +141,10 @@ export const workGalleryItems = {
     { id: 'cc-04', title: 'Creative Carousel 04', src: '/assets/works/carousels/carousel4/1.webp', alt: 'Creative carousel 04', slides: Array.from({ length: 6 }, (_, i) => `/assets/works/carousels/carousel4/${i + 1}.webp`) },
   ],
 };
+
+export function applyRemoteProjects(nextProjects, nextGallery) {
+  if (Array.isArray(nextProjects)) portfolioProjects.splice(0, portfolioProjects.length, ...nextProjects);
+  if (!nextGallery || typeof nextGallery !== 'object' || Array.isArray(nextGallery)) return;
+  for (const key of Object.keys(workGalleryItems)) delete workGalleryItems[key];
+  Object.assign(workGalleryItems, nextGallery);
+}
