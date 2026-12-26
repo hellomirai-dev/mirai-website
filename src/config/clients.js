@@ -16,12 +16,12 @@
 export const clientLogos = [
   { id: 'bandvagon', name: 'Bandvagon', logo: '/assets/clients/bandvagon.webp' },
   { id: 'derron', name: 'Derron', logo: '/assets/clients/derron.webp' },
+  { id: 'tradex', name: 'Tradex', logo: '/assets/clients/tradex.webp' },//change to tradex
   { id: 'furbo', name: 'Furbo', logo: '/assets/clients/furbo.webp' },
   { id: 'band-shakti', name: 'Band Shakti', logo: '/assets/clients/band-shakti.webp' },
   { id: 're', name: 'RE', logo: '/assets/clients/re.webp' },
   { id: 'sd', name: 'SD', logo: '/assets/clients/sd.webp' },
   { id: 'tejas', name: 'Tejas', logo: '/assets/clients/tejas.webp' },
-  { id: 'tradex', name: 'Tradex', logo: '/assets/clients/tradex.webp' },
   { id: 'wit', name: 'WIT Electric', logo: '/assets/clients/wit.webp' },
 ];
 
