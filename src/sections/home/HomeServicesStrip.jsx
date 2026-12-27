@@ -9,7 +9,6 @@ import {
   Play,
   TrendingUp,
 } from 'lucide-react';
-import { initScrollProgressStep } from '../../animations/scrollAnimations';
 import SectionHeading from '../../components/SectionHeading';
 import { serviceCategories } from '../../config/services';
 
@@ -23,21 +22,48 @@ const CATEGORY_ICONS = {
 };
 
 /**
- * Curated 6-Discipline Strip on Home with Scrollytelling Sync
- * As the visitor scrolls through the section, the active burgundy spotlight
- * shifts across the 6 disciplines in sync with scroll position.
+ * Homepage services shown as tall, sequential panels with a scroll-aware index.
  */
 export default function HomeServicesStrip() {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const cleanup = initScrollProgressStep(
-      sectionRef.current,
-      serviceCategories.length,
-      (idx) => setActiveIndex(idx)
-    );
-    return cleanup;
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const panels = Array.from(section.querySelectorAll('[data-home-service-panel]'));
+    let frameId = 0;
+
+    const updateActivePanel = () => {
+      frameId = 0;
+      const activationLine = window.innerHeight * 0.5;
+      const nextIndex = panels.findIndex((panel) => {
+        const rect = panel.getBoundingClientRect();
+        return rect.top <= activationLine && rect.bottom > activationLine;
+      });
+
+      if (nextIndex >= 0) {
+        setActiveIndex((currentIndex) => (
+          currentIndex === nextIndex ? currentIndex : nextIndex
+        ));
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(updateActivePanel);
+    };
+
+    scheduleUpdate();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   return (
@@ -45,6 +71,7 @@ export default function HomeServicesStrip() {
       ref={sectionRef}
       id="home-services"
       className="bg-mirai-section-wash mirai-section hairline-top relative"
+      aria-label="Homepage services"
     >
       <div className="mirai-container">
         <SectionHeading
@@ -53,54 +80,90 @@ export default function HomeServicesStrip() {
           accent="best."
         />
 
-        <div
-          data-animate="stagger-group"
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"
-        >
-          {serviceCategories.map((category, idx) => {
-            const IconComponent = CATEGORY_ICONS[category.id] || Box;
-            const isActive = idx === activeIndex;
-            return (
-              <Link
-                key={category.id}
-                to={`/services#${category.id}`}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onFocus={() => setActiveIndex(idx)}
-                data-animate-item
-                className={`group relative flex flex-col justify-between min-h-[164px] rounded-xl border p-5 transition-all duration-300 ease-editorial overflow-hidden hover:-translate-y-1 ${
-                  isActive
-                    ? 'border-mirai-accent/60 bg-mirai-card-burgundy -translate-y-0.5'
-                    : 'border-white/12 bg-mirai-card-dark hover:border-mirai-accent/55'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <IconComponent
-                    className={`w-5 h-5 transition-colors ${
-                      isActive ? 'text-mirai-accent' : 'text-mirai-text/90 group-hover:text-mirai-accent'
-                    }`}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`font-mono text-[11px] transition-colors ${
-                      isActive ? 'text-mirai-text' : 'text-mirai-subtle group-hover:text-mirai-muted'
-                    }`}
-                  >
-                    {category.code}
-                  </span>
-                </div>
+        <div className="home-services-layout">
+          <aside className="home-services-index" aria-label="Service categories">
+            <p className="home-services-index__label font-mono-label text-mirai-muted">
+              Service index
+            </p>
+            <nav className="home-services-index__nav" aria-label="Jump to a service">
+              {serviceCategories.map((category, idx) => (
+                <a
+                  key={category.id}
+                  href={'#home-service-' + category.id}
+                  onFocus={() => setActiveIndex(idx)}
+                  aria-current={idx === activeIndex ? 'step' : undefined}
+                  className="home-services-index__link"
+                >
+                  <span className="home-services-index__code">{category.code}</span>
+                  <span className="home-services-index__title">{category.title}</span>
+                </a>
+              ))}
+            </nav>
+            <p className="home-services-index__count font-mono-label text-mirai-subtle">
+              <span>{activeCategoryCode(activeIndex)}</span>
+              <span aria-hidden="true"> / </span>
+              <span>{String(serviceCategories.length).padStart(2, '0')}</span>
+            </p>
+          </aside>
 
-                <div className="mt-8">
-                  <h3 className="font-sans text-base font-medium text-mirai-text leading-snug">
-                    {category.title}
-                  </h3>
-                  <p className="mt-1.5 font-mono text-[11px] text-mirai-subtle">
-                    {category.services.length} services
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
+          <div className="home-services-panels">
+            {serviceCategories.map((category, idx) => {
+              const IconComponent = CATEGORY_ICONS[category.id] || Box;
+              const isActive = idx === activeIndex;
+              return (
+                <article
+                  key={category.id}
+                  id={'home-service-' + category.id}
+                  data-home-service-panel
+                  data-active={isActive ? 'true' : 'false'}
+                  className="home-service-panel"
+                  aria-labelledby={'home-service-title-' + category.id}
+                >
+                  <div className="home-service-panel__inner">
+                    <div className="home-service-panel__number" aria-hidden="true">
+                      <span>{category.code}</span>
+                      <IconComponent className="home-service-panel__icon" strokeWidth={1.25} />
+                    </div>
+
+                    <div className="home-service-panel__body">
+                      <div className="home-service-panel__eyebrow font-mono-label text-mirai-accent">
+                        <span>{category.letter} / {category.code}</span>
+                        <span>{category.services.length} services</span>
+                      </div>
+                      <h3
+                        id={'home-service-title-' + category.id}
+                        className="home-service-title text-mirai-text"
+                      >
+                        {category.title}
+                      </h3>
+                      <p className="home-service-headline text-mirai-accent">
+                        {category.headline}
+                      </p>
+                      <p className="home-service-description prose-lead">
+                        {category.description}
+                      </p>
+
+                      <ul className="home-service-offerings" aria-label={category.title + ' offerings'}>
+                        {category.services.map((service) => (
+                          <li key={service} className="home-service-offering">
+                            {service}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link
+                        to={'/services#' + category.id}
+                        className="home-service-link link-editorial font-mono-label text-mirai-text"
+                      >
+                        <span>Explore {category.title}</span>
+                        <ArrowUpRight className="h-4 w-4 text-mirai-accent" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-8 flex justify-end">
@@ -116,3 +179,12 @@ export default function HomeServicesStrip() {
     </section>
   );
 }
+
+function activeCategoryCode(index) {
+  return serviceCategories[index]?.code || serviceCategories[0]?.code || '01';
+}
+
+
+
+
+
