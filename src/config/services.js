@@ -160,12 +160,3 @@ export let allServiceOptions = serviceCategories.flatMap((category) => [
   category.title,
   ...category.services.map((service) => `${category.title} — ${service}`),
 ]);
-
-export function applyRemoteServices(nextCategories) {
-  if (!Array.isArray(nextCategories)) return;
-  serviceCategories.splice(0, serviceCategories.length, ...nextCategories);
-  allServiceOptions = serviceCategories.flatMap((category) => [
-    category.title,
-    ...(category.services || []).map((service) => `${category.title} — ${service}`),
-  ]);
-}

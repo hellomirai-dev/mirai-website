@@ -40,7 +40,7 @@ export default function HomeClientsStrip() {
                         src={client.logo}
                         alt={`${client.name} logo`}
                         loading="lazy"
-                        className="max-h-10 w-auto max-w-full object-contain"
+                        className="max-h-14 w-auto max-w-full object-contain sm:max-h-16"
                       />
                     </div>
                   ))}

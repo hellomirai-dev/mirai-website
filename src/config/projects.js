@@ -23,7 +23,7 @@ export const portfolioProjects = [
     category: 'Video Edits',
     serviceType: 'Video Editing',
     caption: 'Sharp, polished edits designed for engagement and storytelling.',
-    image: '/assets/images/work-production.jpg',
+    image: '/assets/works/video-edits/video-edits-banner.webp',
     alt: 'Video editing showcase',
     isPlaceholder: true,
   },
@@ -34,7 +34,7 @@ export const portfolioProjects = [
     category: 'Creative Ads',
     serviceType: 'Creative Advertising',
     caption: 'Concept-led campaigns built to capture attention and convert.',
-    image: '/assets/images/work-advertising.jpg',
+    image: '/assets/works/creative-ads/creative-ads-banner.webp',
     alt: 'Conceptual creative advertising showcase',
     isPlaceholder: true,
   },
@@ -56,7 +56,7 @@ export const portfolioProjects = [
     category: 'Website Designs',
     serviceType: 'Website Designing & Development',
     caption: 'Editorial, responsive websites designed for clarity and performance.',
-    image: '/assets/images/work-digital.jpg',
+    image: '/assets/works/website/ga.png',
     alt: 'Conceptual website design showcase',
     isPlaceholder: true,
   },
@@ -67,7 +67,7 @@ export const portfolioProjects = [
     category: 'Videography and Photography',
     serviceType: 'Commercial Production',
     caption: 'Art-directed video and photography for brands, products, and campaigns.',
-    image: '/assets/works/photography/1.webp',
+    image: '/assets/works/photography/photo-video-banner.webp',
     alt: 'Videography and photography work showcase',
     isPlaceholder: true,
   },
@@ -95,12 +95,12 @@ export const workGalleryItems = {
     };
   }),
   'video-edits': [
-    { id: 've-01', title: 'GEM Event', type: 'video', thumbnail: '/assets/images/work-production.jpg', link: 'https://www.behance.net/gallery/191874659/GEM-Event-video', alt: 'GEM Event video', layout: 'wide' },
-    { id: 've-02', title: 'Tejas After Video', type: 'video', format: 'reel', thumbnail: '/assets/images/work-production.jpg', link: 'https://www.instagram.com/reel/C2mv7JSxWgW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==', alt: 'Tejas After Video', layout: 'portrait' },
-    { id: 've-03', title: 'Alumni Relations - GITAM', type: 'video', thumbnail: '/assets/images/work-production.jpg', link: 'https://www.behance.net/gallery/204996711/Alumni-Relations-at-GITAM', alt: 'Alumni Relations at GITAM video', layout: 'wide' },
-    { id: 've-04', title: 'Band Shakthi', type: 'video', thumbnail: '/assets/images/work-production.jpg', link: 'https://www.instagram.com/p/DeO4qb4htxo/', alt: 'Band Shakthi video', layout: 'portrait' },
-    { id: 've-05', title: 'Band Shakthi Creative', type: 'video', thumbnail: '/assets/images/work-production.jpg', link: 'https://www.instagram.com/p/DeA7R0OSokG/', alt: 'Band Shakthi Creative video', layout: 'portrait' },
-    { id: 've-06', title: 'Band Shakthi Reel', type: 'video', format: 'reel', thumbnail: '/assets/images/work-production.jpg', link: 'https://www.instagram.com/p/DcdGpVeTEz2/', alt: 'Band Shakthi Reel', layout: 'wide' },
+    { id: 've-01', title: 'Baagila Aache', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=fJxpOh01MAI', link: 'https://www.youtube.com/watch?v=fJxpOh01MAI', alt: 'Baagila Aache video', layout: 'wide' },
+    { id: 've-02', title: 'Nothing - Short Cinema', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=NJ2jmCY6KE0', link: 'https://www.youtube.com/watch?v=NJ2jmCY6KE0', alt: 'Nothing - Short Cinema', layout: 'wide' },
+    { id: 've-03', title: 'Haage Ulida Mathondu', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=COp8_T50tFw', link: 'https://www.youtube.com/watch?v=COp8_T50tFw', alt: 'Haage Ulida Mathondu video', layout: 'wide' },
+    { id: 've-04', title: 'Aditi Krishnamurthy Short Film', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=awHUjo3_TMQ', link: 'https://www.youtube.com/watch?v=awHUjo3_TMQ', alt: 'Aditi Krishnamurthy Short Film', layout: 'wide' },
+    { id: 've-05', title: 'Saaguva Daariyalli Short Film', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=6kzbtsTJ_08', link: 'https://www.youtube.com/watch?v=6kzbtsTJ_08', alt: 'Saaguva Daariyalli Short Film', layout: 'wide' },
+    { id: 've-06', title: 'Unknown Facts - Sachin Tendulkar', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=RRkxYxlAnvs', link: 'https://www.youtube.com/watch?v=RRkxYxlAnvs', alt: 'Unknown Facts - Sachin Tendulkar', layout: 'wide' },
   ],
   'creative-ads': [
     { id: 'ca-01', title: 'FURBO CHEMICALS × TIGER SHROFF', type: 'video', youtubeUrl: 'https://www.youtube.com/watch?v=2Bzgll670ZA', link: 'https://www.youtube.com/watch?v=2Bzgll670ZA', alt: 'Furbo Chemicals and Tiger Shroff creative ad', layout: 'wide' },
@@ -120,11 +120,28 @@ export const workGalleryItems = {
     { id: 'ld-04', src: '/assets/works/logo-designs/tejas-logo-1.webp', alt: 'Tejas logo first version', layout: 'portrait' },
     { id: 'ld-05', src: '/assets/works/logo-designs/tejas-logo-2.webp', alt: 'Tejas logo second version', layout: 'square' },
   ],
-  'website-designs': [],
+  'website-designs': [
+    {
+      id: 'wd-preview-01',
+      title: 'Goutham Anvitt',
+      thumbnail: '/assets/works/website/ga.png',
+      link: 'https://gouthamanvitt.com/',
+      alt: 'Sample website preview',
+      layout: 'wide',
+    },
+    {
+      id: 'wd-preview-02',
+      title: 'SKY Open Access Publishers',
+      thumbnail: '/assets/works/website/sky.png',
+      link: 'https://skyopenaccesspublishers.com/',
+      alt: 'Sample website preview',
+      layout: 'wide',
+    },
+  ],
   'videography-photography': [
-    { id: 'vp-01', src: '/assets/works/photography/1.webp', alt: 'Photography work', layout: 'wide' },
+    { id: 'vp-01', src: '/assets/works/photography/1.webp', alt: 'Photography work', layout: 'portrait' },
     { id: 'vp-02', src: '/assets/works/photography/2.webp', alt: 'Photography work', layout: 'portrait' },
-    { id: 'vp-03', src: '/assets/works/photography/3.webp', alt: 'Photography work', layout: 'square' },
+    { id: 'vp-03', src: '/assets/works/photography/3.webp', alt: 'Photography work', layout: 'portrait' },
   ],
   'creative-carousels': [
     { id: 'cc-01', title: 'National Dietetics Day', src: '/assets/works/carousels/carousel1/1-happy-national-dietetics-day-1080.webp', alt: 'National Dietetics Day carousel', slides: Array.from({ length: 6 }, (_, i) => `/assets/works/carousels/carousel1/${['1','6','11','16','21','26'][i]}-happy-national-dietetics-day-1080.webp`) },
@@ -141,10 +158,3 @@ export const workGalleryItems = {
     { id: 'cc-04', title: 'Creative Carousel 04', src: '/assets/works/carousels/carousel4/1.webp', alt: 'Creative carousel 04', slides: Array.from({ length: 6 }, (_, i) => `/assets/works/carousels/carousel4/${i + 1}.webp`) },
   ],
 };
-
-export function applyRemoteProjects(nextProjects, nextGallery) {
-  if (Array.isArray(nextProjects)) portfolioProjects.splice(0, portfolioProjects.length, ...nextProjects);
-  if (!nextGallery || typeof nextGallery !== 'object' || Array.isArray(nextGallery)) return;
-  for (const key of Object.keys(workGalleryItems)) delete workGalleryItems[key];
-  Object.assign(workGalleryItems, nextGallery);
-}

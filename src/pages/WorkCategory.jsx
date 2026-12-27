@@ -181,6 +181,8 @@ export default function WorkCategory() {
                 ? 'work-masonry mt-12'
                 : categoryId === 'logo-designs'
                   ? 'mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
+                  : categoryId === 'website-designs'
+                    ? 'mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'
                   : categoryId === 'video-edits' || categoryId === 'creative-ads'
                   ? 'mt-12 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'
                   : 'work-mosaic mt-12'}
@@ -216,6 +218,8 @@ export default function WorkCategory() {
                       ? 'work-masonry-item mb-5 break-inside-avoid'
                       : categoryId === 'logo-designs'
                         ? 'w-full'
+                        : categoryId === 'website-designs'
+                          ? 'w-full max-w-[560px]'
                         : categoryId === 'video-edits' || categoryId === 'creative-ads'
                         ? 'mx-auto w-full max-w-[420px]'
                         : `work-mosaic-item work-mosaic-${item.layout || 'portrait'}`}
@@ -224,6 +228,8 @@ export default function WorkCategory() {
                       ? 'overflow-hidden rounded-lg border border-white/10 bg-mirai-bg'
                       : categoryId === 'logo-designs'
                         ? 'aspect-square w-full overflow-hidden rounded-lg border border-white/10 bg-mirai-bg p-6'
+                        : categoryId === 'website-designs'
+                          ? 'aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-mirai-bg'
                         : categoryId === 'video-edits' || categoryId === 'creative-ads'
                         ? item.format === 'reel'
                           ? 'mx-auto aspect-[9/16] w-full max-w-[236px] overflow-hidden rounded-lg border border-white/10 bg-mirai-bg'
@@ -231,7 +237,11 @@ export default function WorkCategory() {
                         : 'h-full overflow-hidden rounded-lg border border-white/10 bg-mirai-bg'}>{media}</div>
                     {item.title && (
                       <h2 className="mt-3 flex min-h-12 items-start border-t border-white/10 pt-3 font-display text-base font-semibold leading-snug text-mirai-text sm:text-lg">
-                        {item.title}
+                        {categoryId === 'website-designs' && item.link ? (
+                          <a href={item.link} target="_blank" rel="noreferrer" className="hover:text-mirai-accent">
+                            {item.title}
+                          </a>
+                        ) : item.title}
                       </h2>
                     )}
                   </article>
@@ -292,7 +302,6 @@ export default function WorkCategory() {
               <GalleryImage
                 src={activeCarousel.slides[activeSlide]}
                 alt={`${activeCarousel.title} slide ${activeSlide + 1}`}
-                onSlowLoad
                 className="max-h-[82vh] max-w-full object-contain"
               />
 

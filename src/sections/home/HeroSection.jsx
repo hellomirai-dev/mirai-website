@@ -20,24 +20,34 @@ export default function HeroSection() {
   const citySuffix = getCitySuffix();
   const heroSlides = [
     {
-      src: '/assets/images/hero-editorial.jpg',
-      alt: 'Monochrome classical sculpture illuminated by a burgundy prism band representing Mirai creative direction',
+      src: '/assets/works/graphic-designs/gd1.webp',
+      alt: 'Graphic design portfolio artwork',
+      titleFirst: 'Graphic',
+      titleSecond: 'Designs',
+    },
+    {
+      src: '/assets/works/video-edits/video-edits-banner.webp',
+      alt: 'Video edits portfolio artwork',
+      titleFirst: 'Video',
+      titleSecond: 'Edits',
+    },
+    {
+      src: '/assets/works/creative-ads/creative-ads-banner.webp',
+      alt: 'Creative ads portfolio artwork',
+      titleFirst: 'Creative',
+      titleSecond: 'Ads',
+    },
+    {
+      src: '/assets/works/website/ga.png',
+      alt: 'Website designs portfolio artwork',
+      titleFirst: 'Website',
+      titleSecond: 'Designs',
     },
     {
       src: '/assets/images/work-branding.jpg',
-      alt: 'Mirai branding and visual identity artwork',
-    },
-    {
-      src: '/assets/images/work-advertising.jpg',
-      alt: 'Mirai creative advertising artwork',
-    },
-    {
-      src: '/assets/images/work-digital.jpg',
-      alt: 'Mirai digital design and website artwork',
-    },
-    {
-      src: '/assets/images/work-production.jpg',
-      alt: 'Mirai photography and production artwork',
+      alt: 'Branding and SEO portfolio artwork',
+      titleFirst: 'Branding &',
+      titleSecond: 'SEO',
     },
   ];
   const [activeSlide, setActiveSlide] = useState(0);
@@ -112,17 +122,17 @@ export default function HeroSection() {
           <h1 id="hero-heading" className="heading-hero text-mirai-text max-w-[14ch]">
             <span className="reveal-line-wrap">
               <span data-hero-line className="reveal-line">
-                Make noise.
+                Think different
               </span>
             </span>
             <span className="reveal-line-wrap">
               <span data-hero-line className="reveal-line">
-                Make meaning.
+                Create Impact
               </span>
             </span>
             <span className="reveal-line-wrap">
               <span data-hero-line className="reveal-line">
-                Make it Mirai<span className="text-mirai-accent">.</span>
+                Make it better<span className="text-mirai-accent">.</span>
               </span>
             </span>
           </h1>
@@ -180,12 +190,18 @@ export default function HeroSection() {
             ))}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-mirai-bg via-transparent to-mirai-bg/30"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent"
             />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-mirai-bg/60 via-transparent to-transparent"
             />
+            <h2 className="absolute inset-x-6 bottom-20 z-10 font-display text-4xl font-bold leading-[0.88] text-white sm:inset-x-8 sm:text-5xl lg:text-6xl">
+              <span className="block">{heroSlides[activeSlide].titleFirst}</span>
+              <span className="mt-1 block text-mirai-accent">
+                {heroSlides[activeSlide].titleSecond}
+              </span>
+            </h2>
             <div
               role="tablist"
               aria-label="Homepage hero slideshow"
@@ -212,7 +228,7 @@ export default function HeroSection() {
       </div>
 
       {/* Centered Scroll Indicator */}
-      <div
+      {/*<div
         data-hero-scroll
         className="mirai-container relative z-10 mt-10 flex justify-center"
       >
@@ -224,7 +240,7 @@ export default function HeroSection() {
           <span>Scroll</span>
           <ArrowDown className="w-3.5 h-3.5 text-mirai-accent" aria-hidden="true" />
         </a>
-      </div>
+      </div>*/}
     </section>
   );
 }

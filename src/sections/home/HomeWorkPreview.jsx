@@ -1,111 +1,128 @@
-import { useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { prefersReducedMotion } from '../../animations/scrollAnimations';
 import SectionHeading from '../../components/SectionHeading';
 import { portfolioProjects } from '../../config/projects';
 
 /**
- * Simple Editorial Portfolio Preview Rail on Home
- * Clean horizontal card strip controlled by prev/next buttons or touch swipe.
+ * Featured portfolio slideshow with category-specific project copy.
  */
 export default function HomeWorkPreview() {
-  const trackRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const activeProject = portfolioProjects[activeIndex];
 
-  const scrollTrack = (direction) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(300, el.clientWidth * 0.65);
-    el.scrollBy({
-      left: direction === 'next' ? step : -step,
-      behavior: 'smooth',
-    });
-  };
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion() || portfolioProjects.length < 2) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % portfolioProjects.length);
+    }, 5500);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  if (!activeProject) return null;
+
+  const titleParts = activeProject.title.split(' ');
+  const titleFirst = titleParts[0];
+  const titleSecond = titleParts.slice(1).join(' ');
 
   return (
     <section className="mirai-section hairline-top">
       <div className="mirai-container">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
           <SectionHeading
             eyebrow="Our Work"
             title="Work that"
             accent="speaks."
             align="left"
           />
+        </div>
 
-          <div className="flex items-center gap-3 self-start sm:self-end">
-            <button
-              type="button"
-              onClick={() => scrollTrack('prev')}
-              aria-label="Previous portfolio preview"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-mirai-card-dark text-mirai-muted hover:border-mirai-accent hover:text-mirai-text transition-colors"
+        <div
+          role="region"
+          aria-label="Featured work"
+          aria-roledescription="carousel"
+          className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
+          }}
+        >
+          <div className="lg:col-span-7">
+            <Link
+              to="/work"
+              aria-label="View all work"
+              className="group relative mx-auto block aspect-[16/10] w-full max-w-[300px] overflow-hidden rounded-xl border border-white/15 bg-mirai-bg sm:max-w-[560px] lg:mx-0 lg:max-w-[640px]"
             >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTrack('next')}
-              aria-label="Next portfolio preview"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-mirai-card-dark text-mirai-muted hover:border-mirai-accent hover:text-mirai-text transition-colors"
+              {portfolioProjects.map((project, index) => (
+                <img
+                  key={project.id}
+                  src={project.image}
+                  alt={project.alt}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  aria-hidden={index !== activeIndex}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-editorial group-hover:scale-[1.03] ${
+                    index === activeIndex ? 'scale-100 opacity-100' : 'scale-[1.02] opacity-0'
+                  }`}
+                />
+              ))}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"
+              />
+              <span className="absolute left-5 top-5 font-mono text-sm text-white/85 sm:left-7 sm:top-7">
+                {activeProject.index}
+              </span>
+              <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/40 text-white transition-colors group-hover:border-mirai-accent group-hover:text-mirai-accent sm:right-6 sm:top-6">
+                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="absolute inset-x-5 bottom-5 font-display text-3xl font-bold leading-[0.88] text-white sm:inset-x-7 sm:bottom-7 sm:text-5xl lg:text-6xl">
+                <span className="block">{titleFirst}</span>
+                {titleSecond && (
+                  <span className="mt-1 block text-mirai-accent">{titleSecond}</span>
+                )}
+              </h3>
+            </Link>
+
+            <div className="mt-5 flex items-center justify-between">
+              <div aria-hidden="true" className="flex items-center gap-2">
+                {portfolioProjects.map((project, index) => (
+                  <span
+                    key={project.id}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      index === activeIndex
+                        ? 'w-8 bg-mirai-accent'
+                        : 'w-1.5 bg-white/40'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <p className="font-mono-label text-mirai-accent">{activeProject.serviceType}</p>
+            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-mirai-text sm:text-5xl lg:text-6xl">
+              {activeProject.caption}
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-7 text-mirai-muted sm:text-xl">
+              Explore selected work from our {activeProject.title.toLowerCase()} portfolio.
+            </p>
+            <Link
+              to={`/work/${activeProject.id}`}
+              className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-mirai-text px-6 py-3 text-sm font-semibold text-mirai-bg transition-colors hover:bg-mirai-accent hover:text-mirai-text"
             >
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+              <span>Explore {activeProject.title}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
-        {/* Simple Horizontal Rail */}
-        <div
-          ref={trackRef}
-          className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-thin"
-        >
-          {portfolioProjects.map((project) => (
-            <article
-              key={project.id}
-              className="group snap-start shrink-0 w-[80vw] sm:w-[320px] lg:w-[340px]"
-            >
-              <Link to="/work" className="block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/12 mirai-dummy-box transition-all duration-300 group-hover:border-mirai-accent/60 group-hover:-translate-y-1">
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover opacity-85 transition-transform duration-500 ease-editorial group-hover:scale-105 group-hover:opacity-100"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-mirai-bg/90 via-mirai-bg/20 to-transparent"
-                  />
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-white/15 bg-mirai-bg/80 backdrop-blur-sm px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-mirai-text">
-                      {project.category}
-                    </span>
-                    <span className="font-mono text-[11px] text-mirai-accent">
-                      {project.index}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
-                    <h3 className="font-sans text-sm sm:text-base font-medium text-mirai-text leading-snug">
-                      {project.title}
-                    </h3>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-mirai-subtle group-hover:text-mirai-accent shrink-0 transition-colors"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </Link>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-6 flex justify-end">
-          <Link
-            to="/work"
-            className="link-editorial font-mono-label text-mirai-muted hover:text-mirai-text"
-          >
-            <span>Explore full portfolio</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-mirai-accent" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );

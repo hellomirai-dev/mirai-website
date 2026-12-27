@@ -96,23 +96,6 @@ export const siteConfig = {
   },
 };
 
-export function applyRemoteSiteConfig(nextConfig) {
-  if (!nextConfig || typeof nextConfig !== 'object') return;
-  const merge = (target, source) => {
-    for (const [key, value] of Object.entries(source)) {
-      if (!(key in target)) continue;
-      if (Array.isArray(value)) {
-        target[key] = [...value];
-      } else if (value && typeof value === 'object' && target[key] && typeof target[key] === 'object' && !Array.isArray(target[key])) {
-        merge(target[key], value);
-      } else if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-        target[key] = value;
-      }
-    }
-  };
-  merge(siteConfig, nextConfig);
-}
-
 /**
  * Helper: Returns active social links configured in siteConfig.socials
  */

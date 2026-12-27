@@ -38,8 +38,3 @@ export const collaborationSectors = [
 ];
 
 export const placeholderRosterSlots = 12;
-
-export function applyRemoteClients(nextClients, nextSectors) {
-  if (Array.isArray(nextClients)) clientLogos.splice(0, clientLogos.length, ...nextClients);
-  if (Array.isArray(nextSectors)) collaborationSectors.splice(0, collaborationSectors.length, ...nextSectors);
-}
