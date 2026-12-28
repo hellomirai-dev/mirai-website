@@ -3,6 +3,7 @@
  * ---------------------------------------------------------------------------
  * Generates route-specific HTML entry points in `dist/` for:
  *   /         -> dist/index.html
+ *   /about    -> dist/about/index.html
  *   /work     -> dist/work/index.html
  *   /services -> dist/services/index.html
  *   /clients  -> dist/clients/index.html
@@ -58,6 +59,20 @@ const routes = [
       <main>
         <h1>Work that speaks.</h1>
         <p>Portfolio categories: Graphic Designs, Video Edits, Creative Ads, Creative Carousels, Logo Designs, Website Designs, and Videography and Photography.</p>
+      </main>
+    `,
+  },
+  {
+    path: '/about',
+    file: 'about/index.html',
+    title: `About Mirai | Creative, Branding & Digital Agency${citySuffix}`,
+    description: `Meet Mirai, a creative agency bringing brand strategy, design, content, digital marketing, and web together${citySuffix}.`,
+    noscriptHtml: `
+      <main>
+        <h1>Creative with a reason.</h1>
+        <p>Mirai brings brand thinking, design, content, and digital execution together to help businesses communicate with clarity and character.</p>
+        <h2>Why choose Mirai</h2>
+        <p>Strategy before decoration, connected disciplines, work made for real channels, and coherent brand systems.</p>
       </main>
     `,
   },

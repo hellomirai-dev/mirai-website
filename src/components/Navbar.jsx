@@ -8,7 +8,7 @@ import { SocialIcon } from './SocialIcon';
 /**
  * Sticky Navigation Bar
  * Transparent initially, transitions to deep obsidian backdrop on scroll.
- * Preserves active state across all 5 routes and provides accessible mobile drawer.
+ * Preserves active state across routes and provides accessible mobile drawer.
  */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -72,7 +72,7 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Primary Navigation (5 Routes) */}
+          {/* Desktop Primary Navigation */}
           <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
             {navLinks.map((item) => (
               <NavLink

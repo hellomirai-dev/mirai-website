@@ -12,6 +12,7 @@ import Work from './pages/Work';
 import WorkCategory from './pages/WorkCategory';
 import Services from './pages/Services';
 import Clients from './pages/Clients';
+import About from './pages/About';
 import Contact from './pages/Contact';
 
 function AppShell() {
@@ -48,6 +49,7 @@ function AppShell() {
             <Route path="/work/:categoryId" element={<WorkCategory />} />
             <Route path="/services" element={<Services />} />
             <Route path="/clients" element={<Clients />} />
+            <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

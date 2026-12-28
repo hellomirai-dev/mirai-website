@@ -70,11 +70,11 @@ export default function HomeWorkPreview() {
                       <p className="font-mono-label text-mirai-accent">{project.serviceType}</p>
                       <h2
                         id={'home-work-caption-' + project.id}
-                        className="mt-4 font-display text-4xl font-semibold leading-tight text-mirai-text sm:text-5xl lg:text-6xl"
+                        className="mt-4 font-display text-4xl font-semibold leading-tight text-mirai-text sm:text-5xl lg:text-5xl"
                       >
                         {project.caption}
                       </h2>
-                      <p className="mt-5 max-w-xl text-lg leading-7 text-mirai-muted sm:text-xl">
+                      <p className="mt-5 max-w-xl text-lg leading-7 text-mirai-muted sm:text-l">
                         Explore selected work from our {project.title.toLowerCase()} portfolio.
                       </p>
                       <Link
